@@ -1,0 +1,13 @@
+services:
+  clash-sub-manager:
+    build: .
+    container_name: clash-sub-manager
+    restart: unless-stopped
+    ports:
+      - "18888:8000"
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-change_me}
+      - DEFAULT_SUB_TOKEN=${DEFAULT_SUB_TOKEN:-}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-}
+    volumes:
+      - ./data:/app/data
